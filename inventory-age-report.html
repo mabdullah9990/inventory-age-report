@@ -11,18 +11,134 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #111214;
       color: #e2e4e8;
-      padding: 24px;
+      display: flex;
+      min-height: 100vh;
     }
 
-    /* Header */
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 72px;
+      min-height: 100vh;
+      background: #16181d;
+      border-right: 1px solid #1f2128;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0 12px;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 100;
+      gap: 0;
+    }
+    .sidebar-search {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 14px;
+      border-bottom: 1px solid #1f2128;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .sidebar-search i { font-size: 16px; color: #6b7280; }
+    .sidebar-search:hover i { color: #c0c4cc; }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .sidebar-nav::-webkit-scrollbar { display: none; }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 4px 10px;
+      cursor: pointer;
+      position: relative;
+      gap: 5px;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .nav-item:hover { background: #1e2025; }
+    .nav-item.active { background: #1e2025; }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: #c0392b;
+      border-radius: 2px 0 0 2px;
+    }
+    .nav-item i {
+      font-size: 18px;
+      color: #6b7280;
+      line-height: 1;
+    }
+    .nav-item:hover i, .nav-item.active i { color: #c0c4cc; }
+    .nav-item span {
+      font-size: 10px;
+      color: #6b7280;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-align: center;
+      line-height: 1;
+    }
+    .nav-item:hover span { color: #c0c4cc; }
+    .nav-item.active span { color: #fff; font-weight: 600; }
+    .sidebar-collapse {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px; height: 28px;
+      background: #c0392b;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 101;
+    }
+    .sidebar-collapse i { font-size: 10px; color: #fff; }
+    .sidebar-logo {
+      padding: 14px 0 8px;
+      border-top: 1px solid #1f2128;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: auto;
+    }
+    .sidebar-logo .kpi-text {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #c0392b;
+      font-style: italic;
+    }
+    .sidebar-logo .kpi-text span { color: #e2e4e8; }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      margin-left: 72px;
+      flex: 1;
+      padding: 20px 24px;
+      min-width: 0;
+    }
+
+    /* ── PAGE HEADER ── */
     .page-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .page-header h1 {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -34,588 +150,763 @@
       align-items: center;
       gap: 7px;
     }
-    .header-actions { display: flex; gap: 10px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn {
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 5px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       border: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.2s;
+      white-space: nowrap;
     }
-    .btn-primary { background: #c0392b; color: #fff; }
+    .btn-primary  { background: #c0392b; color: #fff; }
     .btn-primary:hover { background: #a93226; }
-    .btn-outline {
-      background: #1e2025;
-      color: #c0c4cc;
-      border: 1px solid #2e3139;
-    }
+    .btn-outline  { background: #1e2025; color: #c0c4cc; border: 1px solid #2e3139; }
     .btn-outline:hover { background: #2a2d36; color: #fff; }
+    .btn-ghost    { background: transparent; color: #9ca3af; border: 1px solid #2e3139; }
+    .btn-ghost:hover { background: #1e2025; color: #fff; }
 
-    /* Summary Cards */
+    /* ── SUMMARY CARDS (5 across) ── */
     .summary-section {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .summary-card {
       background: #1a1c21;
-      border-radius: 10px;
-      padding: 18px 22px;
+      border-radius: 6px;
+      padding: 7px 10px;
       border: 1px solid #2a2d36;
     }
-    .summary-card.grand-total {
-      border-left: 3px solid #c0392b;
-    }
-    .summary-card-inner { width: 100%; }
+    .summary-card.grand-total { border-left: 3px solid #c0392b; }
 
-    /* Card top row: title left, est gross right */
-    .summary-card .card-top {
+    /* Row 1: title + est gross */
+    .summary-card .card-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 14px;
+      margin-bottom: 6px;
     }
-    .summary-card .card-title-group {}
     .summary-card .card-title {
-      font-size: 15px;
+      font-size: 10px;
       font-weight: 700;
       color: #e2e4e8;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .summary-card .card-title .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #c0392b;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .summary-card .card-subtitle {
-      font-size: 11px;
-      color: #6b7280;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-top: 3px;
-    }
-    .summary-card .est-gross {
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .summary-card .est-gross .eg-label {
-      font-size: 10px;
-      color: #6b7280;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1;
     }
-    .summary-card .est-gross .gross-value {
-      font-size: 15px;
-      font-weight: 700;
-      color: #c0392b;
-      margin-top: 2px;
+    .summary-card .card-title .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #c0392b;
+      flex-shrink: 0;
     }
+    .summary-card .est-gross { text-align: right; line-height: 1; }
+    .summary-card .eg-label { font-size: 8px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+    .summary-card .gross-value { font-size: 10px; font-weight: 700; color: #c0392b; }
 
-    /* Stats row: evenly spaced across the full card width */
-    .summary-card .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    /* Row 2: units (left) + 2x2 stats grid (right) */
+    .summary-card .card-body {
+      display: flex;
+      align-items: stretch;
       gap: 0;
       border-top: 1px solid #2a2d36;
-      padding-top: 14px;
+      padding-top: 6px;
     }
-    .summary-card .stat {
-      text-align: left;
-      padding-right: 16px;
-      border-right: 1px solid #2a2d36;
-    }
-    .summary-card .stat:last-child {
-      border-right: none;
-      padding-right: 0;
-      padding-left: 16px;
-      text-align: right;
-    }
-    .summary-card .stat:not(:first-child):not(:last-child) {
-      padding-left: 16px;
-    }
-    .summary-card .stat-value { font-size: 22px; font-weight: 700; color: #fff; line-height: 1; }
-    .summary-card .stat-value.highlight { color: #c0392b; }
-    .summary-card .stat-label { font-size: 10px; color: #6b7280; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* Age Distribution Section */
-    .age-distribution {
-      background: #1a1c21;
-      border-radius: 10px;
-      padding: 22px;
-      margin-bottom: 20px;
-      border: 1px solid #2a2d36;
-    }
-    .age-distribution-header {
+    .summary-card .units-block {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 10px;
+      border-right: 1px solid #2a2d36;
+      flex-shrink: 0;
+      min-width: 36px;
     }
-    .age-distribution-header h2 { font-size: 15px; font-weight: 600; color: #e2e4e8; }
-    .age-distribution-header .clear-btn {
-      font-size: 12px;
-      color: #c0392b;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-weight: 500;
+    .summary-card .units-number {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
     }
-    .age-distribution-header .clear-btn:hover { text-decoration: underline; }
-
-    .age-cards { display: flex; gap: 7px; flex-wrap: wrap; }
-    .age-card {
+    .summary-card .units-number.highlight { color: #c0392b; }
+    .summary-card .units-label {
+      font-size: 8px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    /* 2x2 grid */
+    .summary-card .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
       flex: 1;
-      min-width: 76px;
-      padding: 11px 6px;
-      border-radius: 7px;
+      padding-left: 8px;
+    }
+    .summary-card .stats-grid .stat {
+      padding: 2px 6px 2px 0;
+    }
+    .summary-card .stats-grid .stat:nth-child(2),
+    .summary-card .stats-grid .stat:nth-child(4) {
+      padding-left: 6px;
+      padding-right: 0;
+      border-left: 1px solid #2a2d36;
+    }
+    .summary-card .stats-grid .stat:nth-child(1),
+    .summary-card .stats-grid .stat:nth-child(2) {
+      border-bottom: 1px solid #2a2d36;
+      padding-bottom: 4px;
+    }
+    .summary-card .stats-grid .stat:nth-child(3),
+    .summary-card .stats-grid .stat:nth-child(4) {
+      padding-top: 4px;
+    }
+    .summary-card .stat-value { font-size: 11px; font-weight: 700; color: #fff; line-height: 1; }
+    .summary-card .stat-label { font-size: 8px; color: #6b7280; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+
+    /* ── AGE DISTRIBUTION PANEL ── */
+    .age-dist-section {
+      background: #1a1c21;
+      border-radius: 8px;
+      padding: 8px 12px;
+      border: 1px solid #2a2d36;
+      margin-bottom: 12px;
+    }
+    .age-dist-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #c0c4cc;
+    }
+    .age-dist-header i { color: #c0392b; font-size: 10px; }
+    .age-dist-cards {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 5px;
+    }
+    .age-dist-card {
+      border-radius: 5px;
+      padding: 6px 4px;
       text-align: center;
       cursor: pointer;
       border: 2px solid transparent;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
-    .age-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
-    .age-card.selected { border-color: #fff; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
-    .age-card .age-range { font-size: 11px; font-weight: 600; margin-bottom: 3px; }
-    .age-card .age-count { font-size: 20px; font-weight: 700; }
-    .age-card .age-label { font-size: 10px; opacity: 0.75; margin-top: 2px; }
+    .age-dist-card:hover { filter: brightness(1.12); }
+    .age-dist-card.selected { border-color: #fff; }
+    .age-dist-card .adc-range { font-size: 9px; font-weight: 700; margin-bottom: 2px; line-height: 1; }
+    .age-dist-card .adc-count { font-size: 16px; font-weight: 800; line-height: 1; }
+    .age-dist-card .adc-label { font-size: 8px; opacity: 0.7; margin-top: 2px; }
+    /* color stops green → red */
+    .adc-0   { background: #14532d; color: #6ee7b7; }
+    .adc-1   { background: #1a5c30; color: #86efac; }
+    .adc-2   { background: #4d3a0a; color: #fcd34d; }
+    .adc-3   { background: #6b3010; color: #fdba74; }
+    .adc-4   { background: #7c2d12; color: #fb923c; }
+    .adc-5   { background: #7f1f1f; color: #fca5a5; }
+    .adc-6   { background: #851f1f; color: #f87171; }
+    .adc-7   { background: #8b1f1f; color: #ef4444; }
+    .adc-8   { background: #c0392b; color: #fff; }
+    .adc-9   { background: #991b1b; color: #ffd6d0; }
+    .adc-10  { background: #7f1212; color: #ffc4bf; }
 
-    /* Dark-toned age card colors */
-    .age-card.fresh   { background: #14532d; color: #6ee7b7; }
-    .age-card.fresh:hover, .age-card.fresh.selected { background: #166534; }
-    .age-card.normal  { background: #713f12; color: #fcd34d; }
-    .age-card.normal:hover, .age-card.normal.selected { background: #854d0e; }
-    .age-card.aging   { background: #7c2d12; color: #fdba74; }
-    .age-card.aging:hover, .age-card.aging.selected { background: #9a3412; }
-    .age-card.old     { background: #7f1d1d; color: #fca5a5; }
-    .age-card.old:hover, .age-card.old.selected { background: #991b1b; }
-    .age-card.critical { background: #c0392b; color: #fff; }
-    .age-card.critical:hover, .age-card.critical.selected { background: #a93226; }
-
-    /* Inventory Table Section */
+    /* ── INVENTORY SECTION ── */
     .inventory-section {
       background: #1a1c21;
-      border-radius: 10px;
-      padding: 22px;
+      border-radius: 8px;
+      padding: 18px 20px;
       border: 1px solid #2a2d36;
     }
-    .inventory-header {
+    .inventory-section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .inventory-header h2 { font-size: 15px; font-weight: 600; color: #e2e4e8; }
-    .inventory-header .total-badge {
-      background: #2a2d36;
-      color: #c0392b;
-      padding: 3px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-left: 10px;
-      border: 1px solid #3a3d48;
-    }
+    .inventory-section-header h2 { font-size: 14px; font-weight: 700; color: #e2e4e8; text-transform: uppercase; letter-spacing: 0.05em; flex-shrink: 0; }
+    .inv-header-right { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .col-toggle-btn { font-size: 11px; }
 
-    /* Age filter badge in header */
-    .age-filter-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #2a2d36;
-      border: 1px solid #3a3d48;
-      border-radius: 20px;
-      padding: 4px 10px;
-      font-size: 12px;
+    /* Filter bar styles kept for filter-select components */
+    .filter-select {
+      background: #111214;
+      border: 1px solid #2e3139;
+      border-radius: 5px;
       color: #c0c4cc;
+      font-size: 12px;
+      padding: 6px 10px;
       cursor: pointer;
+      outline: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
-    .age-filter-badge .dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #c0392b;
-    }
-    .age-filter-badge select {
+    .filter-select select {
       background: none;
       border: none;
       color: #c0c4cc;
       font-size: 12px;
       cursor: pointer;
       outline: none;
+      padding: 0;
     }
-    .age-filter-badge select option { background: #1a1c21; }
+    .filter-select select option { background: #1a1c21; }
+    .filter-divider { width: 1px; height: 22px; background: #2e3139; margin: 0 2px; }
+    .reset-filter-btn {
+      background: none;
+      border: none;
+      color: #c0392b;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+    .reset-filter-btn:hover { text-decoration: underline; }
 
-    .table-controls { display: flex; gap: 10px; align-items: center; }
+    /* Age pill filters */
+    .age-pills-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .age-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .age-pill .pill-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .age-pill:hover { opacity: 0.85; transform: translateY(-1px); }
+    .age-pill.selected { border-color: #fff !important; }
+    .pill-new       { background: #1a3a1a; color: #4ade80; }   .pill-new .pill-dot       { background: #4ade80; }
+    .pill-0-30      { background: #14532d; color: #6ee7b7; }   .pill-0-30 .pill-dot      { background: #6ee7b7; }
+    .pill-31-60     { background: #1e3a1a; color: #86efac; }   .pill-31-60 .pill-dot     { background: #86efac; }
+    .pill-61-90     { background: #713f12; color: #fcd34d; }   .pill-61-90 .pill-dot     { background: #fcd34d; }
+    .pill-91-120    { background: #7c2d12; color: #fdba74; }   .pill-91-120 .pill-dot    { background: #fdba74; }
+    .pill-121-150   { background: #7c2d12; color: #fb923c; }   .pill-121-150 .pill-dot   { background: #fb923c; }
+    .pill-151-180   { background: #7f1d1d; color: #fca5a5; }   .pill-151-180 .pill-dot   { background: #fca5a5; }
+    .pill-181-210   { background: #7f1d1d; color: #f87171; }   .pill-181-210 .pill-dot   { background: #f87171; }
+    .pill-211-240   { background: #7f1d1d; color: #ef4444; }   .pill-211-240 .pill-dot   { background: #ef4444; }
+    .pill-241-270   { background: #c0392b; color: #fff; }      .pill-241-270 .pill-dot   { background: #fff; }
+    .pill-271-plus  { background: #991b1b; color: #fff; }      .pill-271-plus .pill-dot  { background: #ffcdd2; }
+    .pill-returning { background: #1e2a4a; color: #93c5fd; }   .pill-returning .pill-dot { background: #93c5fd; }
+    .pill-inrecon   { background: #2a1e4a; color: #c4b5fd; }   .pill-inrecon .pill-dot   { background: #c4b5fd; }
+
+    /* ── TABLE ── */
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .table-toolbar-left { display: flex; gap: 8px; align-items: center; }
+    .total-badge {
+      background: #2a2d36;
+      color: #c0392b;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #3a3d48;
+    }
     .search-box { position: relative; }
     .search-box input {
-      padding: 7px 12px 7px 32px;
+      padding: 7px 12px 7px 30px;
       background: #111214;
       border: 1px solid #2e3139;
-      border-radius: 6px;
-      font-size: 13px;
-      width: 210px;
+      border-radius: 5px;
+      font-size: 12px;
+      width: 200px;
       outline: none;
       color: #e2e4e8;
     }
     .search-box input::placeholder { color: #4b5563; }
     .search-box input:focus { border-color: #c0392b; }
-    .search-box i {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #4b5563;
-      font-size: 12px;
-    }
+    .search-box i { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #4b5563; font-size: 11px; }
 
-    .inventory-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .inventory-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .inventory-table th {
-      text-align: left;
-      padding: 9px 12px;
-      background: #111214;
-      border-bottom: 1px solid #2a2d36;
-      font-weight: 600;
-      color: #6b7280;
-      font-size: 11px;
-      white-space: nowrap;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-align: left; padding: 8px 10px;
+      background: #111214; border-bottom: 1px solid #2a2d36;
+      font-weight: 600; color: #6b7280; font-size: 10px;
+      white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em;
     }
+    .inventory-table th.sortable { cursor: pointer; user-select: none; }
+    .inventory-table th.sortable:hover { color: #c0c4cc; }
     .inventory-table td {
-      padding: 12px;
-      border-bottom: 1px solid #1f2128;
-      white-space: nowrap;
-      color: #c0c4cc;
+      padding: 10px; border-bottom: 1px solid #1f2128;
+      white-space: nowrap; color: #c0c4cc;
     }
+    .inventory-table td.num { color: #6b7280; font-size: 11px; }
+    .inventory-table td.stock-link { color: #60a5fa; cursor: pointer; }
+    .inventory-table td.stock-link:hover { text-decoration: underline; }
     .inventory-table tbody tr:hover { background: #20232a; }
     .inventory-table tr.hidden { display: none; }
-
-    .status-badge {
-      padding: 3px 9px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 600;
+    .certified-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10px; font-weight: 600; color: #4ade80;
     }
+    .certified-badge i { font-size: 9px; }
+    .status-badge { padding: 3px 9px; border-radius: 10px; font-size: 10px; font-weight: 600; }
     .status-active { background: #14532d; color: #6ee7b7; }
     .status-hold   { background: #713f12; color: #fcd34d; }
     .status-sold   { background: #2a2d36; color: #9ca3af; }
-
-    .action-btns { display: flex; gap: 5px; }
+    .source-tag { font-size: 10px; color: #9ca3af; background: #1f2128; padding: 2px 6px; border-radius: 4px; }
+    .action-btns { display: flex; gap: 4px; }
     .action-btns button {
-      width: 27px; height: 27px;
-      border: 1px solid #2e3139;
-      background: #111214;
-      border-radius: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b7280;
-      font-size: 12px;
+      width: 26px; height: 26px; border: 1px solid #2e3139;
+      background: #111214; border-radius: 4px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #6b7280; font-size: 11px;
     }
     .action-btns button:hover { background: #2a2d36; color: #e2e4e8; }
+    .action-link { color: #60a5fa; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .action-link:hover { text-decoration: underline; }
 
-    .pagination {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #6b7280;
+    /* ── FILTER ACTIVE BAR ── */
+    .filter-active-bar {
+      background: #1f1214; border: 1px solid #3d1f1f; border-radius: 6px;
+      padding: 8px 14px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: #fca5a5;
     }
-    .pagination-controls { display: flex; gap: 4px; align-items: center; }
+    .filter-active-bar.hidden { display: none; }
+    .filter-active-bar .clear-filter {
+      background: none; border: none; color: #c0392b;
+      font-weight: 600; cursor: pointer; font-size: 11px;
+    }
+
+    /* ── PAGINATION ── */
+    .pagination {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 14px; font-size: 11px; color: #6b7280;
+    }
+    .pagination-controls { display: flex; gap: 3px; align-items: center; }
     .pagination-controls button {
-      width: 30px; height: 30px;
-      border: 1px solid #2e3139;
-      background: #111214;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 12px;
-      color: #9ca3af;
+      width: 28px; height: 28px; border: 1px solid #2e3139;
+      background: #111214; border-radius: 4px; cursor: pointer;
+      font-size: 11px; color: #9ca3af;
       display: flex; align-items: center; justify-content: center;
     }
     .pagination-controls button:hover { background: #2a2d36; color: #fff; }
     .pagination-controls button.active { background: #c0392b; color: #fff; border-color: #c0392b; }
     .page-size-select {
-      background: #111214;
-      border: 1px solid #2e3139;
-      border-radius: 5px;
-      color: #9ca3af;
-      font-size: 12px;
-      padding: 4px 6px;
-      cursor: pointer;
-      outline: none;
+      background: #111214; border: 1px solid #2e3139; border-radius: 4px;
+      color: #9ca3af; font-size: 11px; padding: 4px 6px; cursor: pointer; outline: none;
     }
     .page-size-select option { background: #1a1c21; }
 
-    .filter-active-bar {
-      background: #1f1214;
-      border: 1px solid #3d1f1f;
-      border-radius: 7px;
-      padding: 9px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: #fca5a5;
-    }
-    .filter-active-bar.hidden { display: none; }
-    .filter-active-bar .clear-filter {
-      background: none;
-      border: none;
-      color: #c0392b;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    .no-results {
-      text-align: center;
-      padding: 48px 24px;
-      color: #4b5563;
-    }
+    /* ── NO RESULTS ── */
+    .no-results { text-align: center; padding: 40px 24px; color: #4b5563; }
     .no-results.hidden { display: none; }
-    .no-results i { font-size: 32px; margin-bottom: 12px; color: #2a2d36; }
-    .no-results h3 { font-size: 15px; color: #6b7280; margin-bottom: 6px; }
+    .no-results i { font-size: 28px; margin-bottom: 10px; color: #2a2d36; }
+    .no-results h3 { font-size: 14px; color: #6b7280; margin-bottom: 6px; }
   </style>
 </head>
 <body>
 
-  <!-- Page Header -->
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar">
+    <div class="sidebar-search">
+      <i class="fas fa-search"></i>
+    </div>
+    <div class="sidebar-nav">
+      <a class="nav-item" href="#">
+        <i class="fas fa-gauge-high"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-user-group"></i>
+        <span>Customer</span>
+      </a>
+      <a class="nav-item active" href="#">
+        <i class="fas fa-warehouse"></i>
+        <span>Inventory</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-chart-column"></i>
+        <span>Sales</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-file-invoice-dollar"></i>
+        <span>F&amp;I</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-screwdriver-wrench"></i>
+        <span>Service</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-calendar-check"></i>
+        <span>Appointment</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-gears"></i>
+        <span>Parts</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-sack-dollar"></i>
+        <span>Financial</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-car-burst"></i>
+        <span>Recalls</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i class="fas fa-user-tag"></i>
+        <span>Commissions</span>
+      </a>
+    </div>
+    <div class="sidebar-logo">
+      <div class="kpi-text">K<span>P</span>I</div>
+    </div>
+    <div class="sidebar-collapse">
+      <i class="fas fa-arrow-right"></i>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="main-content">
   <div class="page-header">
     <h1><i class="fas fa-warehouse"></i> INVENTORY</h1>
     <div class="header-actions">
+      <button class="btn btn-ghost"><i class="fas fa-sliders"></i> Show Advanced</button>
+      <button class="btn btn-ghost"><i class="fas fa-car"></i> Vehicles by Make/Model/Year</button>
       <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Vehicle</button>
-      <button class="btn btn-outline"><i class="fas fa-file-export"></i> Export <i class="fas fa-chevron-down" style="font-size:10px;"></i></button>
-      <button class="btn btn-outline"><i class="fas fa-table-columns"></i></button>
+      <button class="btn btn-outline"><i class="fas fa-file-pdf"></i> Export PDF</button>
+      <button class="btn btn-outline"><i class="fas fa-file-excel"></i> Export Excel</button>
+      <button class="btn btn-outline"><i class="fas fa-envelope"></i> Send Email</button>
     </div>
   </div>
 
-  <!-- Summary Section -->
+  <!-- ── SUMMARY CARDS (5 across) ── -->
   <div class="summary-section">
+
+    <!-- NEW -->
     <div class="summary-card">
-      <div class="summary-card-inner">
-        <div class="card-top">
-          <div class="card-title-group">
-            <div class="card-title">Total Pre-Owned</div>
-            <div class="card-subtitle">Subset</div>
-          </div>
-          <div class="est-gross">
-            <div class="eg-label">Est. Gross</div>
-            <div class="gross-value">$3,106</div>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-value">5</div>
-            <div class="stat-label">Units</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">$5,100</div>
-            <div class="stat-label">Average</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">$25,501</div>
-            <div class="stat-label">Cost</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">$28,607</div>
-            <div class="stat-label">Retail Price</div>
-          </div>
+      <div class="card-header">
+        <div class="card-title">New</div>
+        <div class="est-gross"><div class="eg-label">Est. Gross</div><div class="gross-value">-$425,264</div></div>
+      </div>
+      <div class="card-body">
+        <div class="units-block"><div class="units-number">141</div><div class="units-label">Units</div></div>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-value">$5,407,155</div><div class="stat-label">Cost</div></div>
+          <div class="stat"><div class="stat-value">$4,981,891</div><div class="stat-label">Retail Price</div></div>
+          <div class="stat"><div class="stat-value">$38,349</div><div class="stat-label">Avg. Cost</div></div>
+          <div class="stat"><div class="stat-value">$35,333</div><div class="stat-label">Avg. Sale</div></div>
         </div>
       </div>
     </div>
+
+    <!-- CERTIFIED -->
+    <div class="summary-card">
+      <div class="card-header">
+        <div class="card-title">Certified</div>
+        <div class="est-gross"><div class="eg-label">Est. Gross</div><div class="gross-value">$96,698</div></div>
+      </div>
+      <div class="card-body">
+        <div class="units-block"><div class="units-number">40</div><div class="units-label">Units</div></div>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-value">$1,060,171</div><div class="stat-label">Cost</div></div>
+          <div class="stat"><div class="stat-value">$1,156,869</div><div class="stat-label">Retail Price</div></div>
+          <div class="stat"><div class="stat-value">$26,504</div><div class="stat-label">Avg. Cost</div></div>
+          <div class="stat"><div class="stat-value">$18,772</div><div class="stat-label">Avg. Sale</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NON-CERTIFIED -->
+    <div class="summary-card">
+      <div class="card-header">
+        <div class="card-title">Non-Certified</div>
+        <div class="est-gross"><div class="eg-label">Est. Gross</div><div class="gross-value">-$900,702</div></div>
+      </div>
+      <div class="card-body">
+        <div class="units-block"><div class="units-number">35</div><div class="units-label">Units</div></div>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-value">$967,231</div><div class="stat-label">Cost</div></div>
+          <div class="stat"><div class="stat-value">$66,529</div><div class="stat-label">Retail Price</div></div>
+          <div class="stat"><div class="stat-value">$27,635</div><div class="stat-label">Avg. Cost</div></div>
+          <div class="stat"><div class="stat-value">$1,640</div><div class="stat-label">Avg. Sale</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOTAL PRE-OWNED -->
+    <div class="summary-card">
+      <div class="card-header">
+        <div class="card-title">Total Pre-Owned</div>
+        <div class="est-gross"><div class="eg-label">Est. Gross</div><div class="gross-value">-$746,794</div></div>
+      </div>
+      <div class="card-body">
+        <div class="units-block"><div class="units-number">107</div><div class="units-label">Units</div></div>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-value">$2,611,820</div><div class="stat-label">Cost</div></div>
+          <div class="stat"><div class="stat-value">$1,865,026</div><div class="stat-label">Retail Price</div></div>
+          <div class="stat"><div class="stat-value">$24,033</div><div class="stat-label">Avg. Cost</div></div>
+          <div class="stat"><div class="stat-value">$17,850</div><div class="stat-label">Avg. Sale</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAND TOTAL -->
     <div class="summary-card grand-total">
-      <div class="summary-card-inner">
-        <div class="card-top">
-          <div class="card-title-group">
-            <div class="card-title"><span class="dot"></span> Grand Total</div>
-            <div class="card-subtitle">All Inventory</div>
-          </div>
-          <div class="est-gross">
-            <div class="eg-label">Est. Gross</div>
-            <div class="gross-value">$3,106</div>
-          </div>
+      <div class="card-header">
+        <div class="card-title"><span class="dot"></span> Grand Total</div>
+        <div class="est-gross"><div class="eg-label">Est. Gross</div><div class="gross-value">-$1,172,060</div></div>
+      </div>
+      <div class="card-body">
+        <div class="units-block"><div class="units-number highlight">258</div><div class="units-label">Units</div></div>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-value">$8,046,012</div><div class="stat-label">Cost</div></div>
+          <div class="stat"><div class="stat-value">$6,873,952</div><div class="stat-label">Retail Price</div></div>
+          <div class="stat"><div class="stat-value">$31,187</div><div class="stat-label">Avg. Cost</div></div>
+          <div class="stat"><div class="stat-value">$27,134</div><div class="stat-label">Avg. Sale</div></div>
         </div>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-value highlight">5</div>
-            <div class="stat-label">Units</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">$5,100</div>
-            <div class="stat-label">Average</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">$25,501</div>
-            <div class="stat-label">Cost</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">$28,607</div>
-            <div class="stat-label">Retail Price</div>
-          </div>
-        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── AGE DISTRIBUTION PANEL ── -->
+  <div class="age-dist-section">
+    <div class="age-dist-header">
+      <i class="fas fa-circle-dot"></i> Inventory Age Distribution
+      <span style="font-size:9px;color:#4b5563;font-weight:400;margin-left:6px;">— Click to filter</span>
+    </div>
+    <div class="age-dist-cards" id="ageDistCards">
+      <div class="age-dist-card adc-0" data-min="0"   data-max="30"   onclick="filterByAgeCard(this)">
+        <div class="adc-range">0–30</div><div class="adc-count">4</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-1" data-min="31"  data-max="60"   onclick="filterByAgeCard(this)">
+        <div class="adc-range">31–60</div><div class="adc-count">3</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-2" data-min="61"  data-max="90"   onclick="filterByAgeCard(this)">
+        <div class="adc-range">61–90</div><div class="adc-count">2</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-3" data-min="91"  data-max="120"  onclick="filterByAgeCard(this)">
+        <div class="adc-range">91–120</div><div class="adc-count">2</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-4" data-min="121" data-max="150"  onclick="filterByAgeCard(this)">
+        <div class="adc-range">121–150</div><div class="adc-count">1</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-5" data-min="151" data-max="180"  onclick="filterByAgeCard(this)">
+        <div class="adc-range">151–180</div><div class="adc-count">1</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-6" data-min="181" data-max="210"  onclick="filterByAgeCard(this)">
+        <div class="adc-range">181–210</div><div class="adc-count">1</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-7" data-min="211" data-max="240"  onclick="filterByAgeCard(this)">
+        <div class="adc-range">211–240</div><div class="adc-count">0</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-8" data-min="241" data-max="270"  onclick="filterByAgeCard(this)">
+        <div class="adc-range">241–270</div><div class="adc-count">1</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-9" data-min="271" data-max="365"  onclick="filterByAgeCard(this)">
+        <div class="adc-range">271–100</div><div class="adc-count">0</div><div class="adc-label">vehicles</div>
+      </div>
+      <div class="age-dist-card adc-10" data-min="366" data-max="9999" onclick="filterByAgeCard(this)">
+        <div class="adc-range">366+</div><div class="adc-count">2</div><div class="adc-label">vehicles</div>
       </div>
     </div>
   </div>
 
-  <!-- Age Distribution Section (NEW - replaces dropdown) -->
-  <div class="age-distribution">
-    <div class="age-distribution-header">
-      <h2><i class="fas fa-clock"></i> Inventory Age Distribution</h2>
-      <button class="clear-btn" id="clearAgeFilter" style="display:none;">
-        <i class="fas fa-times"></i> Clear Selection
-      </button>
-    </div>
-    <div class="age-cards" id="ageCards">
-      <div class="age-card fresh" data-min="0" data-max="30" onclick="filterByAge(this)">
-        <div class="age-range">0–30</div>
-        <div class="age-count">4</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card fresh" data-min="31" data-max="60" onclick="filterByAge(this)">
-        <div class="age-range">31–60</div>
-        <div class="age-count">3</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card normal" data-min="61" data-max="90" onclick="filterByAge(this)">
-        <div class="age-range">61–90</div>
-        <div class="age-count">2</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card normal" data-min="91" data-max="120" onclick="filterByAge(this)">
-        <div class="age-range">91–120</div>
-        <div class="age-count">2</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card aging" data-min="121" data-max="150" onclick="filterByAge(this)">
-        <div class="age-range">121–150</div>
-        <div class="age-count">1</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card aging" data-min="151" data-max="180" onclick="filterByAge(this)">
-        <div class="age-range">151–180</div>
-        <div class="age-count">1</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card old" data-min="181" data-max="210" onclick="filterByAge(this)">
-        <div class="age-range">181–210</div>
-        <div class="age-count">1</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card old" data-min="211" data-max="240" onclick="filterByAge(this)">
-        <div class="age-range">211–240</div>
-        <div class="age-count">0</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card critical" data-min="241" data-max="270" onclick="filterByAge(this)">
-        <div class="age-range">241–270</div>
-        <div class="age-count">1</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card critical" data-min="271" data-max="300" onclick="filterByAge(this)">
-        <div class="age-range">271–300</div>
-        <div class="age-count">0</div>
-        <div class="age-label">vehicles</div>
-      </div>
-      <div class="age-card critical" data-min="366" data-max="9999" onclick="filterByAge(this)">
-        <div class="age-range">366+</div>
-        <div class="age-count">2</div>
-        <div class="age-label">vehicles</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Inventory Table Section -->
+  <!-- ── INVENTORY LISTING ── -->
   <div class="inventory-section">
-    <div class="inventory-header">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <h2>Inventory Listing</h2>
-        <span class="total-badge" id="totalBadge">Total Vehicles &nbsp;17</span>
-        <div class="age-filter-badge">
-          <span class="dot"></span>
-          Age: All
-          <i class="fas fa-chevron-down" style="font-size:10px;color:#6b7280;"></i>
+    <div class="inventory-section-header">
+      <h2>Inventory Listing</h2>
+      <div class="inv-header-right">
+        <div class="filter-select"><i class="fas fa-calendar-alt" style="color:#6b7280;font-size:11px;"></i>
+          <select><option>Date Range</option></select>
+          <i class="fas fa-filter" style="color:#6b7280;font-size:10px;"></i>
         </div>
-      </div>
-      <div class="table-controls">
-        <div class="search-box">
-          <i class="fas fa-search"></i>
-          <input type="text" placeholder="Search vehicles..." id="searchInput" oninput="applyFilters()">
+        <div class="filter-select">
+          <select><option>All Inventory</option><option>New</option><option>Certified</option><option>Non-Certified</option></select>
+          <i class="fas fa-chevron-down" style="color:#6b7280;font-size:10px;"></i>
         </div>
-        <button class="btn btn-outline"><i class="fas fa-table-columns"></i> Columns</button>
-        <button class="btn btn-outline"><i class="fas fa-filter"></i> Filters</button>
+        <div class="filter-select">
+          <select><option>Select Year(s)</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option></select>
+          <i class="fas fa-chevron-down" style="color:#6b7280;font-size:10px;"></i>
+        </div>
+        <div class="filter-select">
+          <select><option>Select Make(s)</option><option>Ford</option><option>Chevrolet</option><option>Toyota</option><option>Tesla</option><option>Honda</option><option>Jeep</option></select>
+          <i class="fas fa-chevron-down" style="color:#6b7280;font-size:10px;"></i>
+        </div>
+        <div class="filter-select">
+          <select><option>Purchase Type</option><option>Trade-In</option><option>Auction</option><option>Lease Return</option><option>Wholesale</option></select>
+          <i class="fas fa-chevron-down" style="color:#6b7280;font-size:10px;"></i>
+        </div>
+        <div class="filter-divider"></div>
+        <button class="reset-filter-btn"><i class="fas fa-rotate-left"></i> Reset Filter</button>
+        <div class="filter-divider"></div>
+        <button class="btn btn-outline col-toggle-btn"><i class="fas fa-table-columns"></i> 11/11</button>
       </div>
     </div>
 
-    <!-- Active Filter Bar -->
-    <div class="filter-active-bar hidden" id="filterBar">
-      <span><i class="fas fa-filter"></i> Showing vehicles aged <strong id="filterRangeText"></strong></span>
-      <button class="clear-filter" onclick="clearAgeFilter()">Clear filter</button>
+    <!-- Table toolbar -->
+
+    <div class="table-toolbar">
+      <div class="table-toolbar-left">
+        <span class="total-badge" id="totalBadge">258 Records</span>
+        <div class="filter-active-bar hidden" id="filterBar" style="margin:0;padding:5px 12px;font-size:11px;">
+          <span><i class="fas fa-filter"></i> Age: <strong id="filterRangeText"></strong></span>
+          <button class="clear-filter" onclick="clearPillFilter()" style="margin-left:10px;">Clear</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search Vehicles..." id="searchInput" oninput="applyFilters()">
+      </div>
     </div>
 
+    <!-- Table -->
     <table class="inventory-table">
       <thead>
         <tr>
-          <th>Stock No. &#x21C5;</th>
-          <th>Purchase Type &#x21C5;</th>
-          <th>VIN# &#x21C5;</th>
-          <th>Vehicle Type &#x21C5;</th>
-          <th>Year &#x21C5;</th>
-          <th>Make &#x21C5;</th>
-          <th>Model &#x21C5;</th>
-          <th>Trim &#x21C5;</th>
-          <th>Cost Price &#x21C5;</th>
-          <th>Sales/List Price &#x21C5;</th>
-          <th>MSRP &#x21C5;</th>
-          <th>Days in Stock &#x21C5;</th>
-          <th>Status &#x21C5;</th>
+          <th>S.No</th>
+          <th class="sortable">Stock No. &#x21C5;</th>
+          <th class="sortable">Purchase Type &#x21C5;</th>
+          <th class="sortable">VIN# &#x21C5;</th>
+          <th class="sortable">Vehicle Type &#x21C5;</th>
+          <th class="sortable">Year &#x21C5;</th>
+          <th class="sortable">Make &#x21C5;</th>
+          <th class="sortable">Model &#x21C5;</th>
+          <th class="sortable">Trim &#x21C5;</th>
+          <th class="sortable">Cost Price &#x21C5;</th>
+          <th class="sortable">Sales/List Price &#x21C5;</th>
+          <th class="sortable">MSRP &#x21C5;</th>
+          <th class="sortable">GL Balance &#x21C5;</th>
+          <th class="sortable">Days in Stock &#x21C5;</th>
+          <th class="sortable">Purchase Date &#x21C5;</th>
+          <th class="sortable">Source &#x21C5;</th>
+          <th class="sortable">Status &#x21C5;</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody id="inventoryBody">
         <tr data-days="18">
-          <td>ST-10422</td><td>Trade-In</td><td>1FTFW1E5...</td><td>Truck</td>
+          <td class="num">1</td>
+          <td class="stock-link">ST-10422</td><td>Trade-In</td><td>1FTFW1E5...</td><td>Truck</td>
           <td>2022</td><td>Ford</td><td>F-150</td><td>XLT</td>
-          <td>$24,800</td><td>$27,995</td><td>$29,418</td><td>18</td>
+          <td>$24,800</td><td>$27,995</td><td>$29,418</td><td>$24,800</td><td>18</td>
+          <td>06/15/2025</td><td><span class="source-tag">RR-API</span></td>
           <td><span class="status-badge status-active">Active</span></td>
           <td><div class="action-btns"><button><i class="fas fa-eye"></i></button><button><i class="fas fa-edit"></i></button></div></td>
         </tr>
         <tr data-days="42">
-          <td>ST-10419</td><td>Auction</td><td>3GNAXUEV...</td><td>SUV</td>
+          <td class="num">2</td>
+          <td class="stock-link">ST-10419</td><td>Auction</td><td>3GNAXUEV...</td><td>SUV</td>
           <td>2021</td><td>Chevrolet</td><td>Equinox</td><td>LT</td>
-          <td>$18,250</td><td>$21,499</td><td>$23,180</td><td>42</td>
+          <td>$18,250</td><td>$21,499</td><td>$23,180</td><td>$18,250</td><td>42</td>
+          <td>05/21/2025</td><td><span class="source-tag">RR-API</span></td>
           <td><span class="status-badge status-hold">On Hold</span></td>
           <td><div class="action-btns"><button><i class="fas fa-eye"></i></button><button><i class="fas fa-edit"></i></button></div></td>
         </tr>
         <tr data-days="96">
-          <td>ST-10411</td><td>Trade-In</td><td>2T1BURHE...</td><td>Sedan</td>
+          <td class="num">3</td>
+          <td class="stock-link">ST-10411</td><td>Trade-In</td><td>2T1BURHE...</td><td>Sedan</td>
           <td>2020</td><td>Toyota</td><td>Corolla</td><td>SE</td>
-          <td>$13,900</td><td>$16,295</td><td>$17,880</td><td>96</td>
+          <td>$13,900</td><td>$16,295</td><td>$17,880</td><td>$13,900</td><td>96</td>
+          <td>03/28/2025</td><td><span class="source-tag">RR-API</span></td>
           <td><span class="status-badge status-active">Active</span></td>
           <td><div class="action-btns"><button><i class="fas fa-eye"></i></button><button><i class="fas fa-edit"></i></button></div></td>
         </tr>
         <tr data-days="7">
-          <td>ST-10388</td><td>Lease Return</td><td>5YJ3E1EA...</td><td>Sedan</td>
+          <td class="num">4</td>
+          <td class="stock-link">ST-10388</td><td>Lease Return</td><td>5YJ3E1EA...</td><td>Sedan</td>
           <td>2023</td><td>Tesla</td><td>Model 3</td><td>Standard</td>
-          <td>$29,600</td><td>$33,450</td><td>$35,990</td><td>7</td>
+          <td>$29,600</td><td>$33,450</td><td>$35,990</td><td>$29,600</td><td>7</td>
+          <td>06/25/2025</td><td><span class="source-tag">RR-API</span></td>
           <td><span class="status-badge status-active">Active</span></td>
           <td><div class="action-btns"><button><i class="fas fa-eye"></i></button><button><i class="fas fa-edit"></i></button></div></td>
         </tr>
+        <tr data-days="136">
+          <td class="num">5</td>
+          <td class="stock-link">M756256</td><td>P</td><td>3CZRZ1H3TM759258</td><td>SUV</td>
+          <td>2026</td><td>Honda</td><td>HR-V</td><td>LX</td>
+          <td>$28,491</td><td>$29,747</td><td>$31,180</td><td>-$24,991</td><td>136</td>
+          <td>03/10/2026</td><td><span class="source-tag">RR-API</span></td>
+          <td><span class="status-badge status-active">Active</span></td>
+          <td><span class="action-link">CREATE/STORE</span></td>
+        </tr>
+        <tr data-days="136">
+          <td class="num">6</td>
+          <td class="stock-link">M714865</td><td>P</td><td>3CZRZ1 E3TM745895</td><td>SUV <span class="certified-badge"><i class="fas fa-circle-check"></i> CERTIFIED</span></td>
+          <td>2026</td><td>Honda</td><td>HR-V</td><td>Sport</td>
+          <td>$29,637</td><td>$28,250</td><td>$30,618</td><td>-$28,137</td><td>136</td>
+          <td>03/10/2026</td><td><span class="source-tag">RR-API</span></td>
+          <td><span class="status-badge status-active">Active</span></td>
+          <td><span class="action-link">CREATE/STORE</span></td>
+        </tr>
+        <tr data-days="134">
+          <td class="num">7</td>
+          <td class="stock-link">M755068</td><td>P</td><td>3CZRZ1 E3TM759966</td><td>SUV <span class="certified-badge"><i class="fas fa-circle-check"></i> CERTIFIED</span></td>
+          <td>2026</td><td>Honda</td><td>HR-V</td><td>LX</td>
+          <td>$28,128</td><td>$26,700</td><td>$71,180</td><td>-$26,628</td><td>134</td>
+          <td>03/12/2026</td><td><span class="source-tag">RR-API</span></td>
+          <td><span class="status-badge status-active">Active</span></td>
+          <td><span class="action-link">CREATE/STORE</span></td>
+        </tr>
+        <tr data-days="129">
+          <td class="num">8</td>
+          <td class="stock-link">M7261SL</td><td>P</td><td>3CZRZ1H37M759115</td><td>SUV <span class="certified-badge"><i class="fas fa-circle-check"></i> CERTIFIED</span></td>
+          <td>2026</td><td>Honda</td><td>HR-V</td><td>LX</td>
+          <td>$28,078</td><td>$28,393</td><td>$31,336</td><td>$24,578</td><td>129</td>
+          <td>02/23/2026</td><td><span class="source-tag">RR-API</span></td>
+          <td><span class="status-badge status-active">Active</span></td>
+          <td><span class="action-link">CREATE/STORE</span></td>
+        </tr>
+        <tr data-days="131">
+          <td class="num">9</td>
+          <td class="stock-link">M773196</td><td>P</td><td>3CZRZ1H34M736986</td><td>SUV</td>
+          <td>2026</td><td>Honda</td><td>HR-V</td><td>LX</td>
+          <td>$31,052</td><td>$29,747</td><td>$79,490</td><td>-$27,028</td><td>131</td>
+          <td>03/01/2026</td><td><span class="source-tag">RR-API</span></td>
+          <td><span class="status-badge status-active">Active</span></td>
+          <td><span class="action-link">CREATE/STORE</span></td>
+        </tr>
+        <tr data-days="133">
+          <td class="num">10</td>
+          <td class="stock-link">M44185</td><td>P</td><td>3CZRZ1H33M413085</td><td>SUV</td>
+          <td>2026</td><td>Honda</td><td>HR-V</td><td>LX</td>
+          <td>$28,656</td><td>$28,301</td><td>$27,940</td><td>-$25,730</td><td>133</td>
+          <td>03/11/2026</td><td><span class="source-tag">RR-API</span></td>
+          <td><span class="status-badge status-active">Active</span></td>
+          <td><span class="action-link">CREATE/STORE</span></td>
+        </tr>
         <tr data-days="261">
-          <td>ST-10256</td><td>Wholesale</td><td>1C4RJFAG...</td><td>SUV</td>
+          <td class="num">11</td>
+          <td class="stock-link">ST-10256</td><td>Wholesale</td><td>1C4RJFAG...</td><td>SUV</td>
           <td>2019</td><td>Jeep</td><td>Grand Cherokee</td><td>Limited</td>
-          <td>$19,350</td><td>$22,788</td><td>$24,995</td><td>261</td>
+          <td>$19,350</td><td>$22,788</td><td>$24,995</td><td>$19,350</td><td>261</td>
+          <td>10/14/2024</td><td><span class="source-tag">RR-API</span></td>
           <td><span class="status-badge status-sold">Sold</span></td>
           <td><div class="action-btns"><button><i class="fas fa-eye"></i></button><button><i class="fas fa-edit"></i></button></div></td>
         </tr>
@@ -631,13 +922,15 @@
 
     <!-- Pagination -->
     <div class="pagination">
-      <span id="paginationInfo">1 to 5 out of 17 records</span>
+      <span id="paginationInfo">1 to 10 out of 258 records</span>
       <div class="pagination-controls">
         <button><i class="fas fa-angles-left"></i></button>
         <button><i class="fas fa-chevron-left"></i></button>
         <button class="active">1</button>
         <button>2</button>
         <button>3</button>
+        <button>4</button>
+        <button>5</button>
         <button><i class="fas fa-chevron-right"></i></button>
         <button><i class="fas fa-angles-right"></i></button>
         <select class="page-size-select">
@@ -650,41 +943,40 @@
   </div>
 
   <script>
-    let selectedCards = [];
+    let selectedAgeCards = [];
+    let selectedPills = []; // kept for compatibility
 
-    function filterByAge(card) {
+    function filterByAgeCard(card) {
       card.classList.toggle('selected');
-
       if (card.classList.contains('selected')) {
-        selectedCards.push(card);
+        selectedAgeCards.push(card);
       } else {
-        selectedCards = selectedCards.filter(c => c !== card);
+        selectedAgeCards = selectedAgeCards.filter(c => c !== card);
       }
-
       applyFilters();
       updateFilterBar();
     }
 
-    function clearAgeFilter() {
-      selectedCards.forEach(c => c.classList.remove('selected'));
-      selectedCards = [];
+    // legacy alias kept in case pill refs remain
+    function filterByPill(pill) { filterByAgeCard(pill); }
+
+    function clearPillFilter() {
+      selectedAgeCards.forEach(c => c.classList.remove('selected'));
+      selectedAgeCards = [];
       applyFilters();
       updateFilterBar();
     }
 
     function updateFilterBar() {
       const filterBar = document.getElementById('filterBar');
-      const clearBtn = document.getElementById('clearAgeFilter');
       const rangeText = document.getElementById('filterRangeText');
-
-      if (selectedCards.length === 0) {
+      if (selectedAgeCards.length === 0) {
         filterBar.classList.add('hidden');
-        clearBtn.style.display = 'none';
       } else {
         filterBar.classList.remove('hidden');
-        clearBtn.style.display = 'inline';
-        const ranges = selectedCards.map(c => c.querySelector('.age-range').textContent);
-        rangeText.textContent = ranges.join(', ') + ' days';
+        rangeText.textContent = selectedAgeCards
+          .map(c => c.querySelector('.adc-range') ? c.querySelector('.adc-range').textContent : c.textContent.trim().split(/\s+/)[0])
+          .join(', ') + ' days';
       }
     }
 
@@ -697,17 +989,16 @@
         const days = parseInt(row.getAttribute('data-days'));
         const text = row.textContent.toLowerCase();
 
-        // Age filter
         let ageMatch = true;
-        if (selectedCards.length > 0) {
-          ageMatch = selectedCards.some(card => {
+        if (selectedAgeCards.length > 0) {
+          ageMatch = selectedAgeCards.some(card => {
             const min = parseInt(card.getAttribute('data-min'));
             const max = parseInt(card.getAttribute('data-max'));
+            if (min < 0) return false;
             return days >= min && days <= max;
           });
         }
 
-        // Search filter
         const searchMatch = searchTerm === '' || text.includes(searchTerm);
 
         if (ageMatch && searchMatch) {
@@ -718,7 +1009,6 @@
         }
       });
 
-      // Show/hide no results
       const noResults = document.getElementById('noResults');
       const table = document.querySelector('.inventory-table');
       if (visibleCount === 0) {
@@ -730,12 +1020,10 @@
       }
 
       document.getElementById('paginationInfo').textContent =
-        visibleCount > 0 ? `1 to ${visibleCount} out of 17 records` : '0 records';
+        visibleCount > 0 ? `1 to ${visibleCount} out of 258 records` : '0 records';
     }
-
-    // Clear button event
-    document.getElementById('clearAgeFilter').addEventListener('click', clearAgeFilter);
   </script>
+  </div> <!-- /.main-content -->
 
 </body>
 </html>
